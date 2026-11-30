@@ -4,12 +4,10 @@ import (
 	"net/http"
 
 	"github.com/Nikita-Filonov/axiom"
-	"github.com/et891/go-api-autotests/builders"
 	"github.com/et891/go-api-autotests/clients/httpclients"
-	"github.com/et891/go-api-autotests/config"
-	"github.com/et891/go-api-autotests/fake"
 	"github.com/et891/go-api-autotests/metadata"
 	"github.com/et891/go-api-autotests/models"
+	"github.com/et891/go-api-autotests/resources"
 	"github.com/et891/go-api-autotests/transport/httptransport"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -26,28 +24,27 @@ func (s *suite) TestCreateUser() {
 	)
 
 	s.RunCase(testCase, func(cfg *axiom.Config) {
-		settings, err := config.Load()
-		require.NoError(cfg.T(), err)
+		settings := resources.GetConfigResource(cfg.Runner)
+		builder := resources.GetBuilderResource(cfg.Runner)
 
 		publicTransport := httptransport.NewPublic(cfg, settings.HTTP)
-		publicUsersClient := httpclients.NewUsersClient(publicTransport)
+		usersClient := httpclients.NewUsersClient(publicTransport)
 
-		builder := builders.New(fake.New())
 		user := builder.UserCreate()
-		userRequest := user.HTTPRequest()
+		request := user.HTTPRequest()
 
-		createdUserResponse, err := publicUsersClient.Create(cfg.Context.Raw, userRequest)
+		response, err := usersClient.Create(cfg.Context.Raw, request)
 
 		require.NoError(cfg.T(), err)
-		require.Equal(cfg.T(), http.StatusOK, createdUserResponse.StatusCode)
-		require.NotEmpty(cfg.T(), createdUserResponse.Data.User.ID)
+		require.Equal(cfg.T(), http.StatusOK, response.StatusCode)
+		require.NotEmpty(cfg.T(), response.Data.User.ID)
 
-		assert.Equal(cfg.T(), userRequest.Email, createdUserResponse.Data.User.Email)
-		assert.Equal(cfg.T(), userRequest.LastName, createdUserResponse.Data.User.LastName)
-		assert.Equal(cfg.T(), userRequest.FirstName, createdUserResponse.Data.User.FirstName)
-		assert.Equal(cfg.T(), userRequest.MiddleName, createdUserResponse.Data.User.MiddleName)
+		assert.Equal(cfg.T(), request.Email, response.Data.User.Email)
+		assert.Equal(cfg.T(), request.LastName, response.Data.User.LastName)
+		assert.Equal(cfg.T(), request.FirstName, response.Data.User.FirstName)
+		assert.Equal(cfg.T(), request.MiddleName, response.Data.User.MiddleName)
 
-		cfg.T().Logf("created user with ID %s", createdUserResponse.Data.User.ID)
+		cfg.T().Logf("created user with ID %s", response.Data.User.ID)
 	})
 }
 
@@ -61,14 +58,13 @@ func (s *suite) TestUpdateUser() {
 	)
 
 	s.RunCase(testCase, func(cfg *axiom.Config) {
-		settings, err := config.Load()
-		require.NoError(cfg.T(), err)
+		settings := resources.GetConfigResource(cfg.Runner)
+		builder := resources.GetBuilderResource(cfg.Runner)
 
 		publicTransport := httptransport.NewPublic(cfg, settings.HTTP)
 		publicUsersClient := httpclients.NewUsersClient(publicTransport)
 		authenticationClient := httpclients.NewAuthenticationClient(publicTransport)
 
-		builder := builders.New(fake.New())
 		user := builder.UserCreate()
 		userRequest := user.HTTPRequest()
 
@@ -129,29 +125,28 @@ func (s *suite) TestGetUserMe() {
 	)
 
 	s.RunCase(testCase, func(cfg *axiom.Config) {
-		settings, err := config.Load()
-		require.NoError(cfg.T(), err)
+		settings := resources.GetConfigResource(cfg.Runner)
+		builder := resources.GetBuilderResource(cfg.Runner)
 
 		publicTransport := httptransport.NewPublic(cfg, settings.HTTP)
 		publicUsersClient := httpclients.NewUsersClient(publicTransport)
 		authenticationClient := httpclients.NewAuthenticationClient(publicTransport)
 
-		builder := builders.New(fake.New())
 		user := builder.UserCreate()
-		createUserRequest := user.HTTPRequest()
+		userRequest := user.HTTPRequest()
 
-		createdUserResponse, err := publicUsersClient.Create(cfg.Context.Raw, createUserRequest)
+		createdUserResponse, err := publicUsersClient.Create(cfg.Context.Raw, userRequest)
 
 		require.NoError(cfg.T(), err)
 		require.Equal(cfg.T(), http.StatusOK, createdUserResponse.StatusCode)
 		require.NotEmpty(cfg.T(), createdUserResponse.Data.User.ID)
 
-		loginRequest := models.LoginRequest{
+		authRequest := models.LoginRequest{
 			Email:    user.Email,
 			Password: user.Password,
 		}
 
-		loginResponse, err := authenticationClient.Login(cfg.Context.Raw, loginRequest)
+		loginResponse, err := authenticationClient.Login(cfg.Context.Raw, authRequest)
 
 		require.NoError(cfg.T(), err)
 		require.Equal(cfg.T(), http.StatusOK, loginResponse.StatusCode)
@@ -164,9 +159,7 @@ func (s *suite) TestGetUserMe() {
 		)
 		privateUsersClient := httpclients.NewUsersClient(privateTransport)
 
-		response, err := privateUsersClient.GetMe(
-			cfg.Context.Raw,
-		)
+		response, err := privateUsersClient.GetMe(cfg.Context.Raw)
 
 		require.NoError(cfg.T(), err)
 		require.Equal(cfg.T(), http.StatusOK, response.StatusCode)

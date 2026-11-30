@@ -3,11 +3,9 @@ package grpc
 import (
 	"github.com/Nikita-Filonov/api-go-autotests-server/gen/go/v1"
 	"github.com/Nikita-Filonov/axiom"
-	"github.com/et891/go-api-autotests/builders"
 	"github.com/et891/go-api-autotests/clients/grpcclients"
-	"github.com/et891/go-api-autotests/config"
-	"github.com/et891/go-api-autotests/fake"
 	"github.com/et891/go-api-autotests/metadata"
+	"github.com/et891/go-api-autotests/resources"
 	"github.com/et891/go-api-autotests/transport/grpctransport"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -24,8 +22,8 @@ func (s *suite) TestLogin() {
 	)
 
 	s.RunCase(testCase, func(cfg *axiom.Config) {
-		settings, err := config.Load()
-		require.NoError(cfg.T(), err)
+		settings := resources.GetConfigResource(cfg.Runner)
+		builder := resources.GetBuilderResource(cfg.Runner)
 
 		connection, err := grpctransport.NewPublic(cfg, settings.GRPC)
 		require.NoError(cfg.T(), err)
@@ -34,7 +32,6 @@ func (s *suite) TestLogin() {
 		usersClient := grpcclients.NewUsersClient(connection)
 		authenticationClient := grpcclients.NewAuthenticationClient(connection)
 
-		builder := builders.New(fake.New())
 		user := builder.UserCreate()
 		userRequest := user.GRPCRequest()
 
