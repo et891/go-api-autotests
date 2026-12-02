@@ -4,10 +4,10 @@ import (
 	"net/http"
 
 	"github.com/Nikita-Filonov/axiom"
-	"github.com/et891/go-api-autotests/clients/httpclients"
 	"github.com/et891/go-api-autotests/fixtures/httpfixtures"
 	"github.com/et891/go-api-autotests/metadata"
 	"github.com/et891/go-api-autotests/resources"
+
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -57,9 +57,7 @@ func (s *suite) TestUpdateUser() {
 		builder := resources.GetBuilderResource(cfg.Runner)
 
 		userFixture := httpfixtures.GetUserFixture(cfg)
-		privateTransportFixture := httpfixtures.GetPrivateTransportFixture(cfg)
-
-		privateUsersClient := httpclients.NewUsersClient(privateTransportFixture)
+		privateUsersClient := httpfixtures.GetPrivateUsersClientFixture(cfg)
 
 		update := builder.UserUpdate()
 		request := update.HTTPRequest()
@@ -94,11 +92,8 @@ func (s *suite) TestGetUserMe() {
 	)
 
 	s.RunCase(testCase, func(cfg *axiom.Config) {
-
 		userFixture := httpfixtures.GetUserFixture(cfg)
-		privateTransportFixture := httpfixtures.GetPrivateTransportFixture(cfg)
-
-		privateUsersClient := httpclients.NewUsersClient(privateTransportFixture)
+		privateUsersClient := httpfixtures.GetPrivateUsersClientFixture(cfg)
 
 		response, err := privateUsersClient.GetMe(cfg.Context.Raw)
 
