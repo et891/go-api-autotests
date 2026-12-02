@@ -5,6 +5,7 @@ import (
 
 	"github.com/Nikita-Filonov/axiom"
 	"github.com/et891/go-api-autotests/clients/httpclients"
+	"github.com/et891/go-api-autotests/fixtures/httpfixtures"
 	"github.com/et891/go-api-autotests/metadata"
 	"github.com/et891/go-api-autotests/models"
 	"github.com/et891/go-api-autotests/resources"
@@ -24,11 +25,9 @@ func (s *suite) TestCreateUser() {
 	)
 
 	s.RunCase(testCase, func(cfg *axiom.Config) {
-		settings := resources.GetConfigResource(cfg.Runner)
 		builder := resources.GetBuilderResource(cfg.Runner)
 
-		publicTransport := httptransport.NewPublic(cfg, settings.HTTP)
-		usersClient := httpclients.NewUsersClient(publicTransport)
+		usersClient := httpfixtures.GetPublicUsersClientFixture(cfg)
 
 		user := builder.UserCreate()
 		request := user.HTTPRequest()
@@ -61,9 +60,8 @@ func (s *suite) TestUpdateUser() {
 		settings := resources.GetConfigResource(cfg.Runner)
 		builder := resources.GetBuilderResource(cfg.Runner)
 
-		publicTransport := httptransport.NewPublic(cfg, settings.HTTP)
-		publicUsersClient := httpclients.NewUsersClient(publicTransport)
-		authenticationClient := httpclients.NewAuthenticationClient(publicTransport)
+		publicUsersClient := httpfixtures.GetPublicUsersClientFixture(cfg)
+		authenticationClient := httpfixtures.GetAuthenticationClientFixture(cfg)
 
 		user := builder.UserCreate()
 		userRequest := user.HTTPRequest()
@@ -128,9 +126,8 @@ func (s *suite) TestGetUserMe() {
 		settings := resources.GetConfigResource(cfg.Runner)
 		builder := resources.GetBuilderResource(cfg.Runner)
 
-		publicTransport := httptransport.NewPublic(cfg, settings.HTTP)
-		publicUsersClient := httpclients.NewUsersClient(publicTransport)
-		authenticationClient := httpclients.NewAuthenticationClient(publicTransport)
+		publicUsersClient := httpfixtures.GetPublicUsersClientFixture(cfg)
+		authenticationClient := httpfixtures.GetAuthenticationClientFixture(cfg)
 
 		user := builder.UserCreate()
 		userRequest := user.HTTPRequest()

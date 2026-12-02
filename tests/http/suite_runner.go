@@ -2,6 +2,7 @@ package http
 
 import (
 	"github.com/Nikita-Filonov/axiom"
+	"github.com/et891/go-api-autotests/fixtures/httpfixtures"
 	"github.com/et891/go-api-autotests/metadata"
 	"github.com/et891/go-api-autotests/tests"
 )
@@ -11,6 +12,21 @@ var suiteRunner = tests.Runner.Join(
 		axiom.WithRunnerMeta(
 			axiom.WithMetaTag(metadata.TagHTTP),
 			axiom.WithMetaSuite(metadata.SuiteHTTP),
+		),
+
+		axiom.WithRunnerFixture(
+			httpfixtures.PublicTransportFixtureKey,
+			httpfixtures.SetPublicTransportFixture,
+		),
+
+		axiom.WithRunnerFixture(
+			httpfixtures.AuthenticationClientFixtureKey,
+			httpfixtures.SetAuthenticationClientFixture,
+		),
+
+		axiom.WithRunnerFixture(
+			httpfixtures.PublicUsersClientFixtureKey,
+			httpfixtures.SetPublicUsersClientFixture,
 		),
 	),
 )

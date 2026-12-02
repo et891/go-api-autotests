@@ -4,11 +4,10 @@ import (
 	"net/http"
 
 	"github.com/Nikita-Filonov/axiom"
-	"github.com/et891/go-api-autotests/clients/httpclients"
+	"github.com/et891/go-api-autotests/fixtures/httpfixtures"
 	"github.com/et891/go-api-autotests/metadata"
 	"github.com/et891/go-api-autotests/models"
 	"github.com/et891/go-api-autotests/resources"
-	"github.com/et891/go-api-autotests/transport/httptransport"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -24,12 +23,10 @@ func (s *suite) TestLogin() {
 	)
 
 	s.RunCase(testCase, func(cfg *axiom.Config) {
-		settings := resources.GetConfigResource(cfg.Runner)
 		builder := resources.GetBuilderResource(cfg.Runner)
 
-		publicTransport := httptransport.NewPublic(cfg, settings.HTTP)
-		usersClient := httpclients.NewUsersClient(publicTransport)
-		authenticationClient := httpclients.NewAuthenticationClient(publicTransport)
+		usersClient := httpfixtures.GetPublicUsersClientFixture(cfg)
+		authenticationClient := httpfixtures.GetAuthenticationClientFixture(cfg)
 
 		user := builder.UserCreate()
 		userRequest := user.HTTPRequest()
