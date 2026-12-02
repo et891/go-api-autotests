@@ -16,3 +16,15 @@ func SetPublicTransportFixture(cfg *axiom.Config) (any, func(), error) {
 func GetPublicTransportFixture(cfg *axiom.Config) *httptransport.Client {
 	return axiom.GetFixture[*httptransport.Client](cfg, PublicTransportFixtureKey)
 }
+
+const PrivateTransportFixtureKey = "http-private-transport"
+
+func SetPrivateTransportFixture(cfg *axiom.Config) (any, func(), error) {
+	settings := resources.GetConfigResource(cfg.Runner)
+	sessionFixture := GetSessionFixture(cfg)
+	return httptransport.NewPrivate(cfg, settings.HTTP, sessionFixture.Response.Data.Token.AccessToken), nil, nil
+}
+
+func GetPrivateTransportFixture(cfg *axiom.Config) *httptransport.Client {
+	return axiom.GetFixture[*httptransport.Client](cfg, PrivateTransportFixtureKey)
+}

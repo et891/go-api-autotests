@@ -18,15 +18,27 @@ var suiteRunner = tests.Runner.Join(
 			httpfixtures.PublicTransportFixtureKey,
 			httpfixtures.SetPublicTransportFixture,
 		),
+		axiom.WithRunnerFixture(
+			httpfixtures.PrivateTransportFixtureKey,
+			httpfixtures.SetPrivateTransportFixture,
+		),
 
+		axiom.WithRunnerFixture(
+			httpfixtures.PublicUsersClientFixtureKey,
+			httpfixtures.SetPublicUsersClientFixture,
+		),
 		axiom.WithRunnerFixture(
 			httpfixtures.AuthenticationClientFixtureKey,
 			httpfixtures.SetAuthenticationClientFixture,
 		),
 
 		axiom.WithRunnerFixture(
-			httpfixtures.PublicUsersClientFixtureKey,
-			httpfixtures.SetPublicUsersClientFixture,
+			httpfixtures.UserFixtureKey,
+			httpfixtures.SetUserFixture,
+		),
+		axiom.WithRunnerFixture(
+			httpfixtures.SessionFixtureKey,
+			httpfixtures.SetSessionFixture,
 		),
 	),
 )

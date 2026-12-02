@@ -7,7 +7,6 @@ import (
 	"github.com/et891/go-api-autotests/fixtures/httpfixtures"
 	"github.com/et891/go-api-autotests/metadata"
 	"github.com/et891/go-api-autotests/models"
-	"github.com/et891/go-api-autotests/resources"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -23,27 +22,14 @@ func (s *suite) TestLogin() {
 	)
 
 	s.RunCase(testCase, func(cfg *axiom.Config) {
-		builder := resources.GetBuilderResource(cfg.Runner)
-
-		usersClient := httpfixtures.GetPublicUsersClientFixture(cfg)
+		userFixture := httpfixtures.GetUserFixture(cfg)
 		authenticationClient := httpfixtures.GetAuthenticationClientFixture(cfg)
 
-		user := builder.UserCreate()
-		userRequest := user.HTTPRequest()
-
-		createdUserResponse, err := usersClient.Create(cfg.Context.Raw, userRequest)
-
-		require.NoError(cfg.T(), err)
-		require.Equal(cfg.T(), http.StatusOK, createdUserResponse.StatusCode)
-		require.NotEmpty(cfg.T(), createdUserResponse.Data.User.ID)
-
 		request := models.LoginRequest{
-			Email:    user.Email,
-			Password: user.Password,
+			Email:    userFixture.Request.Email,
+			Password: userFixture.Request.Password,
 		}
-
 		response, err := authenticationClient.Login(cfg.Context.Raw, request)
-
 		require.NoError(cfg.T(), err)
 		require.Equal(cfg.T(), http.StatusOK, response.StatusCode)
 
@@ -51,6 +37,6 @@ func (s *suite) TestLogin() {
 		assert.NotEmpty(cfg.T(), response.Data.Token.AccessToken)
 		assert.NotEmpty(cfg.T(), response.Data.Token.RefreshToken)
 
-		cfg.T().Logf("user %s successfully logged in", user.Email)
+		cfg.T().Logf("user %s successfully logged in", request.Email)
 	})
 }
