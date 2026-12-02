@@ -24,6 +24,10 @@ var suiteRunner = tests.Runner.Join(
 		),
 
 		axiom.WithRunnerFixture(
+			httpfixtures.ExercisesClientFixtureKey,
+			httpfixtures.SetExercisesClientFixture,
+		),
+		axiom.WithRunnerFixture(
 			httpfixtures.CoursesClientFixtureKey,
 			httpfixtures.SetCoursesClientFixture,
 		),
