@@ -14,6 +14,10 @@ var suiteRunner = tests.Runner.Join(
 			axiom.WithMetaSuite(metadata.SuiteHTTP),
 		),
 
+		axiom.WithRunnerHooks(
+			axiom.WithBeforeTest(suiteToolset.Bind),
+		),
+
 		axiom.WithRunnerFixture(
 			httpfixtures.PublicTransportFixtureKey,
 			httpfixtures.SetPublicTransportFixture,
@@ -57,16 +61,16 @@ var suiteRunner = tests.Runner.Join(
 			httpfixtures.SetFileFixture,
 		),
 		axiom.WithRunnerFixture(
+			httpfixtures.SessionFixtureKey,
+			httpfixtures.SetSessionFixture,
+		),
+		axiom.WithRunnerFixture(
 			httpfixtures.CourseFixtureKey,
 			httpfixtures.SetCourseFixture,
 		),
 		axiom.WithRunnerFixture(
 			httpfixtures.ExerciseFixtureKey,
 			httpfixtures.SetExerciseFixture,
-		),
-		axiom.WithRunnerFixture(
-			httpfixtures.SessionFixtureKey,
-			httpfixtures.SetSessionFixture,
 		),
 	),
 )
