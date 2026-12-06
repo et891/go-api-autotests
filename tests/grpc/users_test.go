@@ -2,7 +2,6 @@ package grpc
 
 import (
 	"github.com/Nikita-Filonov/axiom"
-	"github.com/et891/go-api-autotests/clients/grpcclients"
 	"github.com/et891/go-api-autotests/fixtures/grpcfixtures"
 	"github.com/et891/go-api-autotests/metadata"
 	"github.com/et891/go-api-autotests/resources"
@@ -55,9 +54,8 @@ func (s *suite) TestUpdateUser() {
 		builder := resources.GetBuilderResource(cfg.Runner)
 
 		userFixture := grpcfixtures.GetUserFixture(cfg)
-		privateConnectionFixture := grpcfixtures.GetPrivateConnectionFixture(cfg)
+		privateUsersClient := grpcfixtures.GetPrivateUsersClientFixture(cfg)
 
-		privateUsersClient := grpcclients.NewUsersClient(privateConnectionFixture)
 		update := builder.UserUpdate()
 		request := update.GRPCRequest(userFixture.Response.GetUser().GetId())
 
@@ -87,11 +85,9 @@ func (s *suite) TestGetUserMe() {
 	)
 
 	s.RunCase(testCase, func(cfg *axiom.Config) {
-
 		userFixture := grpcfixtures.GetUserFixture(cfg)
-		privateConnectionFixture := grpcfixtures.GetPrivateConnectionFixture(cfg)
+		privateUsersClient := grpcfixtures.GetPrivateUsersClientFixture(cfg)
 
-		privateUsersClient := grpcclients.NewUsersClient(privateConnectionFixture)
 		response, err := privateUsersClient.GetMe(cfg.Context.Raw)
 
 		require.NoError(cfg.T(), err)

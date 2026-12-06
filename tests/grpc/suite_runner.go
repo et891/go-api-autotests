@@ -24,8 +24,20 @@ var suiteRunner = tests.Runner.Join(
 		),
 
 		axiom.WithRunnerFixture(
+			grpcfixtures.FilesClientFixtureKey,
+			grpcfixtures.SetFilesClientFixture,
+		),
+		axiom.WithRunnerFixture(
+			grpcfixtures.CoursesClientFixtureKey,
+			grpcfixtures.SetCoursesClientFixture,
+		),
+		axiom.WithRunnerFixture(
 			grpcfixtures.PublicUsersClientFixtureKey,
 			grpcfixtures.SetPublicUsersClientFixture,
+		),
+		axiom.WithRunnerFixture(
+			grpcfixtures.PrivateUsersClientFixtureKey,
+			grpcfixtures.SetPrivateUsersClientFixture,
 		),
 		axiom.WithRunnerFixture(
 			grpcfixtures.AuthenticationClientFixtureKey,
