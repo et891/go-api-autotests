@@ -32,6 +32,10 @@ var suiteRunner = tests.Runner.Join(
 			grpcfixtures.SetCoursesClientFixture,
 		),
 		axiom.WithRunnerFixture(
+			grpcfixtures.ExercisesClientFixtureKey,
+			grpcfixtures.SetExercisesClientFixture,
+		),
+		axiom.WithRunnerFixture(
 			grpcfixtures.PublicUsersClientFixtureKey,
 			grpcfixtures.SetPublicUsersClientFixture,
 		),
