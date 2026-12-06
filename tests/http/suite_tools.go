@@ -36,8 +36,27 @@ func (t *suiteTools) AuthenticationClient() *httpclients.AuthenticationClient {
 	return httpfixtures.GetAuthenticationClientFixture(t.cfg)
 }
 
+func (t *suiteTools) FilesClient() *httpclients.FilesClient {
+	return httpfixtures.GetFilesClientFixture(t.cfg)
+}
+func (t *suiteTools) CoursesClient() *httpclients.CoursesClient {
+	return httpfixtures.GetCoursesClientFixture(t.cfg)
+}
+func (t *suiteTools) ExercisesClient() *httpclients.ExercisesClient {
+	return httpfixtures.GetExercisesClientFixture(t.cfg)
+}
+
 func (t *suiteTools) User() httpfixtures.UserFixture {
 	return httpfixtures.GetUserFixture(t.cfg)
+}
+func (t *suiteTools) File() httpfixtures.FileFixture {
+	return httpfixtures.GetFileFixture(t.cfg)
+}
+func (t *suiteTools) Course() httpfixtures.CourseFixture {
+	return httpfixtures.GetCourseFixture(t.cfg)
+}
+func (t *suiteTools) Exercise() httpfixtures.ExerciseFixture {
+	return httpfixtures.GetExerciseFixture(t.cfg)
 }
 
 var suiteToolset = axiom.NewToolset("http.tools", newSuiteTools)
