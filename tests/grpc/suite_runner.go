@@ -14,6 +14,10 @@ var suiteRunner = tests.Runner.Join(
 			axiom.WithMetaSuite(metadata.SuiteGRPC),
 		),
 
+		axiom.WithRunnerHooks(
+			axiom.WithBeforeTest(suiteToolset.Bind),
+		),
+
 		axiom.WithRunnerFixture(
 			grpcfixtures.PublicConnectionFixtureKey,
 			grpcfixtures.SetPublicConnectionFixture,
@@ -57,16 +61,16 @@ var suiteRunner = tests.Runner.Join(
 			grpcfixtures.SetFileFixture,
 		),
 		axiom.WithRunnerFixture(
+			grpcfixtures.SessionFixtureKey,
+			grpcfixtures.SetSessionFixture,
+		),
+		axiom.WithRunnerFixture(
 			grpcfixtures.CourseFixtureKey,
 			grpcfixtures.SetCourseFixture,
 		),
 		axiom.WithRunnerFixture(
 			grpcfixtures.ExerciseFixtureKey,
 			grpcfixtures.SetExerciseFixture,
-		),
-		axiom.WithRunnerFixture(
-			grpcfixtures.SessionFixtureKey,
-			grpcfixtures.SetSessionFixture,
 		),
 	),
 )
