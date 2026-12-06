@@ -2,6 +2,7 @@ package grpc
 
 import (
 	"github.com/Nikita-Filonov/axiom"
+	"github.com/et891/go-api-autotests/fixtures/grpcfixtures"
 	"github.com/et891/go-api-autotests/metadata"
 	"github.com/et891/go-api-autotests/tests"
 )
@@ -11,6 +12,20 @@ var suiteRunner = tests.Runner.Join(
 		axiom.WithRunnerMeta(
 			axiom.WithMetaTag(metadata.TagGRPC),
 			axiom.WithMetaSuite(metadata.SuiteGRPC),
+		),
+
+		axiom.WithRunnerFixture(
+			grpcfixtures.PublicConnectionFixtureKey,
+			grpcfixtures.SetPublicConnectionFixture,
+		),
+
+		axiom.WithRunnerFixture(
+			grpcfixtures.AuthenticationClientFixtureKey,
+			grpcfixtures.SetAuthenticationClientFixture,
+		),
+		axiom.WithRunnerFixture(
+			grpcfixtures.PublicUsersClientFixtureKey,
+			grpcfixtures.SetPublicUsersClientFixture,
 		),
 	),
 )

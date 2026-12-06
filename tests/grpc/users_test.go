@@ -4,10 +4,10 @@ import (
 	"github.com/Nikita-Filonov/api-go-autotests-server/gen/go/v1"
 	"github.com/Nikita-Filonov/axiom"
 	"github.com/et891/go-api-autotests/clients/grpcclients"
+	"github.com/et891/go-api-autotests/fixtures/grpcfixtures"
 	"github.com/et891/go-api-autotests/metadata"
 	"github.com/et891/go-api-autotests/resources"
 	"github.com/et891/go-api-autotests/transport/grpctransport"
-
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -23,20 +23,14 @@ func (s *suite) TestCreateUser() {
 	)
 
 	s.RunCase(testCase, func(cfg *axiom.Config) {
-		settings := resources.GetConfigResource(cfg.Runner)
 		builder := resources.GetBuilderResource(cfg.Runner)
 
-		connection, err := grpctransport.NewPublic(cfg, settings.GRPC)
-		require.NoError(cfg.T(), err)
-		defer connection.Close()
-
-		usersClient := grpcclients.NewUsersClient(connection)
+		usersClient := grpcfixtures.GetPublicUsersClientFixture(cfg)
 
 		user := builder.UserCreate()
 		request := user.GRPCRequest()
 
 		response, err := usersClient.Create(cfg.Context.Raw, request)
-
 		require.NoError(cfg.T(), err)
 		require.NotNil(cfg.T(), response)
 		require.NotNil(cfg.T(), response.GetUser())
@@ -64,18 +58,13 @@ func (s *suite) TestUpdateUser() {
 		settings := resources.GetConfigResource(cfg.Runner)
 		builder := resources.GetBuilderResource(cfg.Runner)
 
-		publicConnection, err := grpctransport.NewPublic(cfg, settings.GRPC)
-		require.NoError(cfg.T(), err)
-		defer publicConnection.Close()
-
-		publicUsersClient := grpcclients.NewUsersClient(publicConnection)
-		authenticationClient := grpcclients.NewAuthenticationClient(publicConnection)
+		publicUsersClient := grpcfixtures.GetPublicUsersClientFixture(cfg)
+		authenticationClient := grpcfixtures.GetAuthenticationClientFixture(cfg)
 
 		user := builder.UserCreate()
 		userRequest := user.GRPCRequest()
 
 		createdUser, err := publicUsersClient.Create(cfg.Context.Raw, userRequest)
-
 		require.NoError(cfg.T(), err)
 		require.NotNil(cfg.T(), createdUser)
 		require.NotNil(cfg.T(), createdUser.GetUser())
@@ -83,12 +72,8 @@ func (s *suite) TestUpdateUser() {
 
 		loginResponse, err := authenticationClient.Login(
 			cfg.Context.Raw,
-			&v1.LoginRequest{
-				Email:    user.Email,
-				Password: user.Password,
-			},
+			&v1.LoginRequest{Email: user.Email, Password: user.Password},
 		)
-
 		require.NoError(cfg.T(), err)
 		require.NotNil(cfg.T(), loginResponse)
 		require.NotNil(cfg.T(), loginResponse.GetToken())
@@ -103,12 +88,10 @@ func (s *suite) TestUpdateUser() {
 		defer privateConnection.Close()
 
 		privateUsersClient := grpcclients.NewUsersClient(privateConnection)
-
 		update := builder.UserUpdate()
 		request := update.GRPCRequest(createdUser.GetUser().GetId())
 
 		response, err := privateUsersClient.Update(cfg.Context.Raw, request)
-
 		require.NoError(cfg.T(), err)
 		require.NotNil(cfg.T(), response)
 		require.NotNil(cfg.T(), response.GetUser())
@@ -137,18 +120,13 @@ func (s *suite) TestGetUserMe() {
 		settings := resources.GetConfigResource(cfg.Runner)
 		builder := resources.GetBuilderResource(cfg.Runner)
 
-		publicConnection, err := grpctransport.NewPublic(cfg, settings.GRPC)
-		require.NoError(cfg.T(), err)
-		defer publicConnection.Close()
-
-		publicUsersClient := grpcclients.NewUsersClient(publicConnection)
-		authenticationClient := grpcclients.NewAuthenticationClient(publicConnection)
+		publicUsersClient := grpcfixtures.GetPublicUsersClientFixture(cfg)
+		authenticationClient := grpcfixtures.GetAuthenticationClientFixture(cfg)
 
 		user := builder.UserCreate()
 		userRequest := user.GRPCRequest()
 
 		createdUser, err := publicUsersClient.Create(cfg.Context.Raw, userRequest)
-
 		require.NoError(cfg.T(), err)
 		require.NotNil(cfg.T(), createdUser)
 		require.NotNil(cfg.T(), createdUser.GetUser())
@@ -156,12 +134,8 @@ func (s *suite) TestGetUserMe() {
 
 		loginResponse, err := authenticationClient.Login(
 			cfg.Context.Raw,
-			&v1.LoginRequest{
-				Email:    user.Email,
-				Password: user.Password,
-			},
+			&v1.LoginRequest{Email: user.Email, Password: user.Password},
 		)
-
 		require.NoError(cfg.T(), err)
 		require.NotNil(cfg.T(), loginResponse)
 		require.NotNil(cfg.T(), loginResponse.GetToken())
@@ -176,7 +150,6 @@ func (s *suite) TestGetUserMe() {
 		defer privateConnection.Close()
 
 		privateUsersClient := grpcclients.NewUsersClient(privateConnection)
-
 		response, err := privateUsersClient.GetMe(cfg.Context.Raw)
 
 		require.NoError(cfg.T(), err)
