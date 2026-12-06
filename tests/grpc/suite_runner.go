@@ -18,14 +18,27 @@ var suiteRunner = tests.Runner.Join(
 			grpcfixtures.PublicConnectionFixtureKey,
 			grpcfixtures.SetPublicConnectionFixture,
 		),
+		axiom.WithRunnerFixture(
+			grpcfixtures.PrivateConnectionFixtureKey,
+			grpcfixtures.SetPrivateConnectionFixture,
+		),
 
+		axiom.WithRunnerFixture(
+			grpcfixtures.PublicUsersClientFixtureKey,
+			grpcfixtures.SetPublicUsersClientFixture,
+		),
 		axiom.WithRunnerFixture(
 			grpcfixtures.AuthenticationClientFixtureKey,
 			grpcfixtures.SetAuthenticationClientFixture,
 		),
+
 		axiom.WithRunnerFixture(
-			grpcfixtures.PublicUsersClientFixtureKey,
-			grpcfixtures.SetPublicUsersClientFixture,
+			grpcfixtures.UserFixtureKey,
+			grpcfixtures.SetUserFixture,
+		),
+		axiom.WithRunnerFixture(
+			grpcfixtures.SessionFixtureKey,
+			grpcfixtures.SetSessionFixture,
 		),
 	),
 )

@@ -25,3 +25,22 @@ func SetPublicConnectionFixture(cfg *axiom.Config) (any, func(), error) {
 func GetPublicConnectionFixture(cfg *axiom.Config) *grpc.ClientConn {
 	return axiom.GetFixture[*grpc.ClientConn](cfg, PublicConnectionFixtureKey)
 }
+
+const PrivateConnectionFixtureKey = "grpc-private-connection"
+
+func SetPrivateConnectionFixture(cfg *axiom.Config) (any, func(), error) {
+	settings := resources.GetConfigResource(cfg.Runner)
+	sessionFixture := GetSessionFixture(cfg)
+
+	connection, err := grpctransport.NewPrivate(cfg, settings.GRPC, sessionFixture.Response.Token.AccessToken)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	return connection, func() { _ = connection.Close() }, nil
+
+}
+
+func GetPrivateConnectionFixture(cfg *axiom.Config) *grpc.ClientConn {
+	return axiom.GetFixture[*grpc.ClientConn](cfg, PrivateConnectionFixtureKey)
+}
