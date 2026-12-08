@@ -26,7 +26,8 @@ func SetExerciseFixture(cfg *axiom.Config) (any, func(), error) {
 	cfg.Setup("Create fixture exercise", func() {
 		fixture.Data = builder.ExerciseCreate(
 			builders.WithExerciseCreateCourseID(
-				courseFixture.Response.Course.GetId()),
+				courseFixture.Response.GetCourse().GetId(),
+			),
 		)
 		fixture.Request = fixture.Data.GRPCRequest()
 

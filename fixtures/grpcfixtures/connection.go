@@ -7,7 +7,10 @@ import (
 	"google.golang.org/grpc"
 )
 
-const PublicConnectionFixtureKey = "grpc-public-connection"
+const (
+	PublicConnectionFixtureKey  = "grpc-public-connection"
+	PrivateConnectionFixtureKey = "grpc-private-connection"
+)
 
 func SetPublicConnectionFixture(cfg *axiom.Config) (any, func(), error) {
 	settings := resources.GetConfigResource(cfg.Runner)
@@ -26,13 +29,15 @@ func GetPublicConnectionFixture(cfg *axiom.Config) *grpc.ClientConn {
 	return axiom.GetFixture[*grpc.ClientConn](cfg, PublicConnectionFixtureKey)
 }
 
-const PrivateConnectionFixtureKey = "grpc-private-connection"
-
 func SetPrivateConnectionFixture(cfg *axiom.Config) (any, func(), error) {
+	session := GetSessionFixture(cfg)
 	settings := resources.GetConfigResource(cfg.Runner)
-	sessionFixture := GetSessionFixture(cfg)
 
-	connection, err := grpctransport.NewPrivate(cfg, settings.GRPC, sessionFixture.Response.Token.AccessToken)
+	connection, err := grpctransport.NewPrivate(
+		cfg,
+		settings.GRPC,
+		session.Response.GetToken().GetAccessToken(),
+	)
 	if err != nil {
 		return nil, nil, err
 	}
