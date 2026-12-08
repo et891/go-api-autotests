@@ -4,8 +4,8 @@ import (
 	"github.com/Nikita-Filonov/api-go-autotests-server/gen/go/v1"
 	"github.com/Nikita-Filonov/axiom"
 	"github.com/et891/go-api-autotests/builders"
+	"github.com/et891/go-api-autotests/fixtures"
 	"github.com/et891/go-api-autotests/resources"
-	"github.com/stretchr/testify/require"
 )
 
 const UserFixtureKey = "grpc-user"
@@ -18,6 +18,7 @@ type UserFixture struct {
 
 func SetUserFixture(cfg *axiom.Config) (any, func(), error) {
 	builder := resources.GetBuilderResource(cfg.Runner)
+	assertion := fixtures.GetAssertionFixture(cfg)
 	usersClient := GetPublicUsersClientFixture(cfg)
 
 	var fixture UserFixture
@@ -28,10 +29,8 @@ func SetUserFixture(cfg *axiom.Config) (any, func(), error) {
 
 		var err error
 		fixture.Response, err = usersClient.Create(cfg.Context.Raw, fixture.Request)
-		require.NoError(cfg.T(), err)
-		require.NotNil(cfg.T(), fixture.Response)
-		require.NotNil(cfg.T(), fixture.Response.GetUser())
-		require.NotEmpty(cfg.T(), fixture.Response.GetUser().GetId())
+		assertion.NoError(err)
+		assertion.GRPCCreateUserResponse(fixture.Response, fixture.Data)
 	})
 
 	return fixture, nil, nil

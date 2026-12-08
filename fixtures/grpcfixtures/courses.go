@@ -4,8 +4,8 @@ import (
 	"github.com/Nikita-Filonov/api-go-autotests-server/gen/go/v1"
 	"github.com/Nikita-Filonov/axiom"
 	"github.com/et891/go-api-autotests/builders"
+	"github.com/et891/go-api-autotests/fixtures"
 	"github.com/et891/go-api-autotests/resources"
-	"github.com/stretchr/testify/require"
 )
 
 const CourseFixtureKey = "grpc-course"
@@ -23,6 +23,8 @@ func SetCourseFixture(cfg *axiom.Config) (any, func(), error) {
 	userFixture := GetUserFixture(cfg)
 	fileFixture := GetFileFixture(cfg)
 
+	assertion := fixtures.GetAssertionFixture(cfg)
+
 	var fixture CourseFixture
 
 	cfg.Setup("Create fixture course", func() {
@@ -38,10 +40,8 @@ func SetCourseFixture(cfg *axiom.Config) (any, func(), error) {
 
 		var err error
 		fixture.Response, err = coursesClient.Create(cfg.Context.Raw, fixture.Request)
-		require.NoError(cfg.T(), err)
-		require.NotNil(cfg.T(), fixture.Response)
-		require.NotNil(cfg.T(), fixture.Response.GetCourse())
-		require.NotEmpty(cfg.T(), fixture.Response.GetCourse().GetId())
+		assertion.NoError(err)
+		assertion.GRPCCreateCourseResponse(fixture.Response, fixture.Data)
 	})
 
 	return fixture, nil, nil
