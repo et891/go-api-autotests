@@ -8,6 +8,7 @@ import (
 
 func (s *suite) TestLogin() {
 	testCase := axiom.NewCase(
+		axiom.WithCaseID("HTTP-AUTHENTICATION-001"),
 		axiom.WithCaseName("login with correct email and password"),
 		axiom.WithCaseMeta(
 			axiom.WithMetaTag(metadata.TagSmoke),
@@ -18,7 +19,6 @@ func (s *suite) TestLogin() {
 
 	s.RunCase(testCase, suiteToolset.Action(func(cfg *axiom.Config, tools *suiteTools) {
 		userFixture := tools.User()
-
 		request := models.LoginRequest{
 			Email:    userFixture.Request.Email,
 			Password: userFixture.Request.Password,

@@ -2,8 +2,10 @@ package tests
 
 import (
 	"github.com/Nikita-Filonov/axiom"
+	"github.com/Nikita-Filonov/axiom/plugins/testlogger"
 	"github.com/et891/go-api-autotests/fixtures"
 	"github.com/et891/go-api-autotests/metadata"
+	"github.com/et891/go-api-autotests/plugins"
 	"github.com/et891/go-api-autotests/resources"
 )
 
@@ -12,6 +14,11 @@ var Runner = axiom.NewRunner(
 		axiom.WithMetaTags(metadata.TagAPI, metadata.TagRegression),
 		axiom.WithMetaEpic(metadata.EpicAPI),
 		axiom.WithMetaLayer(metadata.LayerE2E),
+	),
+
+	axiom.WithRunnerPlugins(
+		plugins.Allure(),
+		testlogger.Plugin(),
 	),
 
 	axiom.WithRunnerResource(resources.FakeResourceKey, resources.SetFakeResource),

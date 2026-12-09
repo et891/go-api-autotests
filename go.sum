@@ -2,6 +2,12 @@ github.com/Nikita-Filonov/api-go-autotests-server v1.1.1-0.20260828095814-96cc9b
 github.com/Nikita-Filonov/api-go-autotests-server v1.1.1-0.20260828095814-96cc9b67defc/go.mod h1:IQ5LaOznGVsj+deVcU0hChJeIBmipNjFsF+x+wLZk3M=
 github.com/Nikita-Filonov/axiom v1.7.0 h1:Mv9iIHTyqzLriU4c811xtL/806T5CfoPhMYGuyibtN8=
 github.com/Nikita-Filonov/axiom v1.7.0/go.mod h1:N5tpw0of8q/Jlrf5xTCNpJXZbKCJSyu4K+r8heWOcgw=
+github.com/Nikita-Filonov/axiom/plugins/testallure v0.22.0 h1:WSn/Mu8L49JZs06ujzeN5RoB3PrvPTr0FBvuZwGDwtw=
+github.com/Nikita-Filonov/axiom/plugins/testallure v0.22.0/go.mod h1:oc2eZfWv7SyXEnK3Co7Y85+qBWODXwLD3LIYwfsdBus=
+github.com/Nikita-Filonov/axiom/plugins/testlogger v0.18.0 h1:/IHYNsfSq0EfSf3MhWx5854EpBOSFSF7J8VTWwzonhI=
+github.com/Nikita-Filonov/axiom/plugins/testlogger v0.18.0/go.mod h1:WYg9SWR73irwsTyws5VtRGDZmcNQLit++tDjNwJdrlk=
+github.com/allure-framework/allure-go/commons v1.2.1 h1:eTRr1QFlI66A+/tyUWxpaJC5xZ7gO97kmJEY59QAztg=
+github.com/allure-framework/allure-go/commons v1.2.1/go.mod h1:h+DnKOe9nlqqZFi18LjWq6UVfj3uno5z8itU7+sysAE=
 github.com/brianvoe/gofakeit/v6 v6.28.0 h1:Xib46XXuQfmlLS2EXRuJpqcw8St6qSZz75OUo0tgAW4=
 github.com/brianvoe/gofakeit/v6 v6.28.0/go.mod h1:Xj58BMSnFqcn/fAQeSK+/PLtC5kSb7FJIq4JyGa8vEs=
 github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=

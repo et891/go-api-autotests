@@ -7,6 +7,7 @@ import (
 
 func (s *suite) TestCreateUser() {
 	testCase := axiom.NewCase(
+		axiom.WithCaseID("GRPC-USERS-001"),
 		axiom.WithCaseName("create user"),
 		axiom.WithCaseMeta(
 			axiom.WithMetaTag(metadata.TagSmoke),
@@ -17,10 +18,7 @@ func (s *suite) TestCreateUser() {
 
 	s.RunCase(testCase, suiteToolset.Action(func(cfg *axiom.Config, tools *suiteTools) {
 		create := tools.Builder.UserCreate()
-		response, err := tools.PublicUsersClient().Create(
-			cfg.Context.Raw,
-			create.GRPCRequest(),
-		)
+		response, err := tools.PublicUsersClient().Create(cfg.Context.Raw, create.GRPCRequest())
 
 		tools.Assertion.NoError(err)
 		tools.Assertion.GRPCCreateUserResponse(response, create)
@@ -29,6 +27,7 @@ func (s *suite) TestCreateUser() {
 
 func (s *suite) TestUpdateUser() {
 	testCase := axiom.NewCase(
+		axiom.WithCaseID("GRPC-USERS-002"),
 		axiom.WithCaseName("update user"),
 		axiom.WithCaseMeta(
 			axiom.WithMetaStory(metadata.StoryUpdateEntity),
@@ -51,6 +50,7 @@ func (s *suite) TestUpdateUser() {
 
 func (s *suite) TestGetUserMe() {
 	testCase := axiom.NewCase(
+		axiom.WithCaseID("GRPC-USERS-003"),
 		axiom.WithCaseName("get user me"),
 		axiom.WithCaseMeta(
 			axiom.WithMetaTag(metadata.TagSmoke),
@@ -61,8 +61,8 @@ func (s *suite) TestGetUserMe() {
 
 	s.RunCase(testCase, suiteToolset.Action(func(cfg *axiom.Config, tools *suiteTools) {
 		userFixture := tools.User()
-
 		response, err := tools.PrivateUsersClient().GetMe(cfg.Context.Raw)
+
 		tools.Assertion.NoError(err)
 		tools.Assertion.GRPCGetUserResponse(response, userFixture.Response)
 	}))
