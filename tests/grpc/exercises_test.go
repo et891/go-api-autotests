@@ -53,3 +53,24 @@ func (s *suite) TestGetExercise() {
 		tools.Assertion.GRPCGetExerciseResponse(response, exerciseFixture.Response)
 	}))
 }
+
+func (s *suite) TestUpdateExercise() {
+	testCase := axiom.NewCase(
+		axiom.WithCaseID("GRPC-EXERCISES-003"),
+		axiom.WithCaseName("update exercise"),
+		axiom.WithCaseMeta(
+			axiom.WithMetaStory(metadata.StoryUpdateEntity),
+			axiom.WithMetaSeverity(axiom.SeverityCritical),
+		),
+	)
+
+	s.RunCase(testCase, suiteToolset.Action(func(cfg *axiom.Config, tools *suiteTools) {
+		exerciseFixture := tools.Exercise()
+		update := tools.Builder.ExerciseUpdate()
+
+		response, err := tools.ExercisesClient().Update(cfg.Context.Raw, update.GRPCRequest(exerciseFixture.Response.GetExercise().GetId()))
+
+		tools.Assertion.NoError(err)
+		tools.Assertion.GRPCUpdateExerciseResponse(response, update)
+	}))
+}
