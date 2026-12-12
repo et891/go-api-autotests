@@ -141,14 +141,14 @@ func (s *suite) TestDeleteCourse() {
 
 	s.RunCase(testCase, suiteToolset.Action(func(cfg *axiom.Config, tools *suiteTools) {
 		course := tools.Course()
-		request1 := &v1.DeleteCourseRequest{Id: course.Response.GetCourse().GetId()}
-		response, err := tools.CoursesClient().Delete(cfg.Context.Raw, request1)
+		deleteRequest := &v1.DeleteCourseRequest{Id: course.Response.GetCourse().GetId()}
+		response, err := tools.CoursesClient().Delete(cfg.Context.Raw, deleteRequest)
 
 		tools.Assertion.NoError(err)
 		tools.Assertion.NotNil(response, "gRPC response")
 
-		request2 := &v1.GetCourseRequest{Id: course.Response.GetCourse().GetId()}
-		getResponse, err := tools.CoursesClient().Get(cfg.Context.Raw, request2)
+		getRequest := &v1.GetCourseRequest{Id: course.Response.GetCourse().GetId()}
+		getResponse, err := tools.CoursesClient().Get(cfg.Context.Raw, getRequest)
 
 		tools.Assertion.GRPCError(err, codes.NotFound, "Course not found")
 		tools.Assertion.Nil(getResponse, "gRPC response")
