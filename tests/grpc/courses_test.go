@@ -128,3 +128,29 @@ func (s *suite) TestGetCourse() {
 		tools.Assertion.GRPCGetCourseResponse(response, course.Response)
 	}))
 }
+
+func (s *suite) TestDeleteCourse() {
+	testCase := axiom.NewCase(
+		axiom.WithCaseID("GRPC-COURSES-006"),
+		axiom.WithCaseName("delete course"),
+		axiom.WithCaseMeta(
+			axiom.WithMetaStory(metadata.StoryDeleteEntity),
+			axiom.WithMetaSeverity(axiom.SeverityCritical),
+		),
+	)
+
+	s.RunCase(testCase, suiteToolset.Action(func(cfg *axiom.Config, tools *suiteTools) {
+		course := tools.Course()
+		request1 := &v1.DeleteCourseRequest{Id: course.Response.GetCourse().GetId()}
+		response, err1 := tools.CoursesClient().Delete(cfg.Context.Raw, request1)
+
+		tools.Assertion.NoError(err1)
+		tools.Assertion.NotNil(response, "gRPC response")
+
+		request2 := &v1.GetCourseRequest{Id: course.Response.GetCourse().GetId()}
+		getResponse, err2 := tools.CoursesClient().Get(cfg.Context.Raw, request2)
+
+		tools.Assertion.GRPCError(err2, codes.NotFound, "Course not found")
+		tools.Assertion.Nil(getResponse, "gRPC response")
+	}))
+}
