@@ -1,6 +1,8 @@
 package http
 
 import (
+	"net/http"
+
 	"github.com/Nikita-Filonov/axiom"
 	"github.com/et891/go-api-autotests/builders"
 	"github.com/et891/go-api-autotests/metadata"
@@ -69,5 +71,29 @@ func (s *suite) TestUpdateExercise() {
 
 		tools.Assertion.HTTPOK(response.StatusCode, err)
 		tools.Assertion.HTTPUpdateExerciseResponse(response.Data, update)
+	}))
+}
+func (s *suite) TestDeleteExercise() {
+	testCase := axiom.NewCase(
+		axiom.WithCaseID("HTTP-EXERCISES-004"),
+		axiom.WithCaseName("delete exercise"),
+		axiom.WithCaseMeta(
+			axiom.WithMetaStory(metadata.StoryDeleteEntity),
+			axiom.WithMetaSeverity(axiom.SeverityCritical),
+		),
+	)
+
+	s.RunCase(testCase, suiteToolset.Action(func(cfg *axiom.Config, tools *suiteTools) {
+		exerciseFixture := tools.Exercise()
+
+		response, err1 := tools.ExercisesClient().Delete(cfg.Context.Raw, exerciseFixture.Response.Data.Exercise.ID)
+
+		tools.Assertion.HTTPOK(response.StatusCode, err1)
+
+		getResponse, err2 := tools.ExercisesClient().Get(cfg.Context.Raw, exerciseFixture.Response.Data.Exercise.ID)
+
+		tools.Assertion.NoError(err2)
+		tools.Assertion.HTTPStatus(getResponse.StatusCode, http.StatusNotFound)
+		tools.Assertion.HTTPError(getResponse.APIError, "Exercise not found")
 	}))
 }
