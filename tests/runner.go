@@ -3,6 +3,7 @@ package tests
 import (
 	"github.com/Nikita-Filonov/axiom"
 	"github.com/Nikita-Filonov/axiom/plugins/testlogger"
+	"github.com/Nikita-Filonov/axiom/plugins/testtags"
 	"github.com/et891/go-api-autotests/fixtures"
 	"github.com/et891/go-api-autotests/metadata"
 	"github.com/et891/go-api-autotests/plugins"
@@ -18,6 +19,7 @@ var Runner = axiom.NewRunner(
 
 	axiom.WithRunnerPlugins(
 		plugins.Allure(),
+		testtags.Plugin(testtags.ConfigFromEnv()),
 		testlogger.Plugin(),
 	),
 

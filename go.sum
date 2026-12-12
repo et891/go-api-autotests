@@ -6,6 +6,8 @@ github.com/Nikita-Filonov/axiom/plugins/testallure v0.22.0 h1:WSn/Mu8L49JZs06ujz
 github.com/Nikita-Filonov/axiom/plugins/testallure v0.22.0/go.mod h1:oc2eZfWv7SyXEnK3Co7Y85+qBWODXwLD3LIYwfsdBus=
 github.com/Nikita-Filonov/axiom/plugins/testlogger v0.18.0 h1:/IHYNsfSq0EfSf3MhWx5854EpBOSFSF7J8VTWwzonhI=
 github.com/Nikita-Filonov/axiom/plugins/testlogger v0.18.0/go.mod h1:WYg9SWR73irwsTyws5VtRGDZmcNQLit++tDjNwJdrlk=
+github.com/Nikita-Filonov/axiom/plugins/testtags v0.19.0 h1:aCWa1mLhSSH0hMRH/E6tmF6olW2k7RxChlDLNORPiSU=
+github.com/Nikita-Filonov/axiom/plugins/testtags v0.19.0/go.mod h1:rEiXjPtwNX+k7KCV0JM0M+lV1vLZJ+WRLnBnXrg+DAE=
 github.com/allure-framework/allure-go/commons v1.2.1 h1:eTRr1QFlI66A+/tyUWxpaJC5xZ7gO97kmJEY59QAztg=
 github.com/allure-framework/allure-go/commons v1.2.1/go.mod h1:h+DnKOe9nlqqZFi18LjWq6UVfj3uno5z8itU7+sysAE=
 github.com/brianvoe/gofakeit/v6 v6.28.0 h1:Xib46XXuQfmlLS2EXRuJpqcw8St6qSZz75OUo0tgAW4=

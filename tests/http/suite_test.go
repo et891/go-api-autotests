@@ -7,14 +7,18 @@ import (
 )
 
 func TestSuite(t *testing.T) {
-	testSuite := axiom.NewSuite(t, new(suite), axiom.WithSuiteConfigRunner(suiteRunner))
+	testSuite := axiom.NewSuiteFactory(
+		t,
+		func() *suite { return new(suite) },
+		axiom.WithSuiteConfigRunner(suiteRunner),
+		axiom.WithSuiteConfigParallel(),
+	)
 
 	testSuite.Test(
 		"TestCreateUser",
 		(*suite).TestCreateUser,
 		axiom.WithSuiteTestRunner(usersRunner),
 	)
-
 	testSuite.Test(
 		"TestUpdateUser",
 		(*suite).TestUpdateUser,
@@ -27,8 +31,24 @@ func TestSuite(t *testing.T) {
 	)
 
 	testSuite.Test(
+		"TestCreateFile",
+		(*suite).TestCreateFile,
+		axiom.WithSuiteTestRunner(filesRunner),
+	)
+	testSuite.Test(
+		"TestDeleteFile",
+		(*suite).TestDeleteFile,
+		axiom.WithSuiteTestRunner(filesRunner),
+	)
+
+	testSuite.Test(
 		"TestLogin",
 		(*suite).TestLogin,
+		axiom.WithSuiteTestRunner(authenticationRunner),
+	)
+	testSuite.Test(
+		"TestLoginWithInvalidCredentials",
+		(*suite).TestLoginWithInvalidCredentials,
 		axiom.WithSuiteTestRunner(authenticationRunner),
 	)
 
