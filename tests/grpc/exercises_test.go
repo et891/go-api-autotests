@@ -125,3 +125,29 @@ func (s *suite) TestListExercises() {
 		tools.Assertion.GRPCListExercisesResponse(response, exerciseFixture.Response)
 	}))
 }
+
+func (s *suite) TestCreateExerciseWithInvalidScores() {
+	testCase := axiom.NewCase(
+		axiom.WithCaseID("GRPC-EXERCISES-006"),
+		axiom.WithCaseName("create exercise with invalid scores"),
+		axiom.WithCaseMeta(
+			axiom.WithMetaStory(metadata.StoryValidateEntity),
+			axiom.WithMetaSeverity(axiom.SeverityCritical),
+			axiom.WithMetaTag(metadata.TagNegative),
+		),
+	)
+
+	s.RunCase(testCase, suiteToolset.Action(func(cfg *axiom.Config, tools *suiteTools) {
+		courseFixture := tools.Course()
+		create := tools.Builder.ExerciseCreate(
+			builders.WithExerciseCreateCourseID(courseFixture.Response.GetCourse().GetId()),
+			builders.WithExerciseCreateMaxScore(10),
+			builders.WithExerciseCreateMinScore(100),
+		)
+
+		response, err := tools.ExercisesClient().Create(cfg.Context.Raw, create.GRPCRequest())
+
+		tools.Assertion.GRPCError(err, codes.InvalidArgument, "max score should not be less than min score")
+		tools.Assertion.Nil(response, "gRPC response")
+	}))
+}
