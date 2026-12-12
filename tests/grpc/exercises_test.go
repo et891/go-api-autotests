@@ -5,6 +5,7 @@ import (
 	"github.com/Nikita-Filonov/axiom"
 	"github.com/et891/go-api-autotests/builders"
 	"github.com/et891/go-api-autotests/metadata"
+	"google.golang.org/grpc/codes"
 )
 
 func (s *suite) TestCreateExercise() {
@@ -72,5 +73,33 @@ func (s *suite) TestUpdateExercise() {
 
 		tools.Assertion.NoError(err)
 		tools.Assertion.GRPCUpdateExerciseResponse(response, update)
+	}))
+}
+
+func (s *suite) TestDeleteExercise() {
+	testCase := axiom.NewCase(
+		axiom.WithCaseID("GRPC-EXERCISES-004"),
+		axiom.WithCaseName("delete exercise"),
+		axiom.WithCaseMeta(
+			axiom.WithMetaStory(metadata.StoryDeleteEntity),
+			axiom.WithMetaSeverity(axiom.SeverityCritical),
+		),
+	)
+
+	s.RunCase(testCase, suiteToolset.Action(func(cfg *axiom.Config, tools *suiteTools) {
+		exerciseFixture := tools.Exercise()
+		deleteRequest := &v1.DeleteExerciseRequest{Id: exerciseFixture.Response.GetExercise().GetId()}
+
+		response, err := tools.ExercisesClient().Delete(cfg.Context.Raw, deleteRequest)
+
+		tools.Assertion.NoError(err)
+		tools.Assertion.NotNil(response, "gRPC response")
+
+		getRequest := &v1.GetExerciseRequest{Id: exerciseFixture.Response.GetExercise().GetId()}
+
+		getResponse, err := tools.ExercisesClient().Get(cfg.Context.Raw, getRequest)
+
+		tools.Assertion.GRPCError(err, codes.NotFound, "Exercise not found")
+		tools.Assertion.Nil(getResponse, "gRPC response")
 	}))
 }
