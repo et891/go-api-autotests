@@ -88,13 +88,13 @@ func (s *suite) TestDeleteExercise() {
 	s.RunCase(testCase, suiteToolset.Action(func(cfg *axiom.Config, tools *suiteTools) {
 		exerciseFixture := tools.Exercise()
 
-		response, err1 := tools.ExercisesClient().Delete(cfg.Context.Raw, exerciseFixture.Response.Data.Exercise.ID)
+		response, err := tools.ExercisesClient().Delete(cfg.Context.Raw, exerciseFixture.Response.Data.Exercise.ID)
 
-		tools.Assertion.HTTPOK(response.StatusCode, err1)
+		tools.Assertion.HTTPOK(response.StatusCode, err)
 
-		getResponse, err2 := tools.ExercisesClient().Get(cfg.Context.Raw, exerciseFixture.Response.Data.Exercise.ID)
+		getResponse, err := tools.ExercisesClient().Get(cfg.Context.Raw, exerciseFixture.Response.Data.Exercise.ID)
 
-		tools.Assertion.NoError(err2)
+		tools.Assertion.NoError(err)
 		tools.Assertion.HTTPStatus(getResponse.StatusCode, http.StatusNotFound)
 		tools.Assertion.HTTPError(getResponse.APIError, "Exercise not found")
 	}))

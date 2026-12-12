@@ -143,13 +143,13 @@ func (s *suite) TestDeleteCourse() {
 	s.RunCase(testCase, suiteToolset.Action(func(cfg *axiom.Config, tools *suiteTools) {
 		course := tools.Course()
 
-		response, err1 := tools.CoursesClient().Delete(cfg.Context.Raw, course.Response.Data.Course.ID)
+		response, err := tools.CoursesClient().Delete(cfg.Context.Raw, course.Response.Data.Course.ID)
 
-		tools.Assertion.HTTPOK(response.StatusCode, err1)
+		tools.Assertion.HTTPOK(response.StatusCode, err)
 
-		getResponse, err2 := tools.CoursesClient().Get(cfg.Context.Raw, course.Response.Data.Course.ID)
+		getResponse, err := tools.CoursesClient().Get(cfg.Context.Raw, course.Response.Data.Course.ID)
 
-		tools.Assertion.NoError(err2)
+		tools.Assertion.NoError(err)
 		tools.Assertion.HTTPStatus(getResponse.StatusCode, http.StatusNotFound)
 		tools.Assertion.HTTPError(getResponse.APIError, "Course not found")
 	}))
