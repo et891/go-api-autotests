@@ -40,6 +40,11 @@ func TestSuite(t *testing.T) {
 		(*suite).TestCreateFile,
 		axiom.WithSuiteTestRunner(filesRunner),
 	)
+	testSuite.Test(
+		"TestGetFile",
+		(*suite).TestGetFile,
+		axiom.WithSuiteTestRunner(filesRunner),
+	)
 
 	testSuite.Test(
 		"TestLogin",
