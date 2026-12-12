@@ -102,6 +102,11 @@ func TestSuite(t *testing.T) {
 		(*suite).TestDeleteExercise,
 		axiom.WithSuiteTestRunner(exercisesRunner),
 	)
+	testSuite.Test(
+		"TestListExercises",
+		(*suite).TestListExercises,
+		axiom.WithSuiteTestRunner(exercisesRunner),
+	)
 
 	testSuite.Test(
 		"TestLogin",

@@ -103,3 +103,25 @@ func (s *suite) TestDeleteExercise() {
 		tools.Assertion.Nil(getResponse, "gRPC response")
 	}))
 }
+
+func (s *suite) TestListExercises() {
+	testCase := axiom.NewCase(
+		axiom.WithCaseID("GRPC-EXERCISES-005"),
+		axiom.WithCaseName("list exercises"),
+		axiom.WithCaseMeta(
+			axiom.WithMetaStory(metadata.StoryGetEntities),
+			axiom.WithMetaSeverity(axiom.SeverityCritical),
+			axiom.WithMetaTag(metadata.TagSmoke),
+		),
+	)
+
+	s.RunCase(testCase, suiteToolset.Action(func(cfg *axiom.Config, tools *suiteTools) {
+		exerciseFixture := tools.Exercise()
+		listRequest := &v1.ListExercisesRequest{CourseId: exerciseFixture.Response.GetExercise().GetCourseId()}
+
+		response, err := tools.ExercisesClient().List(cfg.Context.Raw, listRequest)
+
+		tools.Assertion.NoError(err)
+		tools.Assertion.GRPCListExercisesResponse(response, exerciseFixture.Response)
+	}))
+}
