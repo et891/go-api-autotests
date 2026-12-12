@@ -14,7 +14,7 @@ func (s *suite) TestCreateFile() {
 		axiom.WithCaseMeta(
 			axiom.WithMetaTag(metadata.TagSmoke),
 			axiom.WithMetaStory(metadata.StoryCreateEntity),
-			axiom.WithMetaSeverity(axiom.SeverityCritical),
+			axiom.WithMetaSeverity(axiom.SeverityBlocker),
 		),
 	)
 
@@ -28,6 +28,30 @@ func (s *suite) TestCreateFile() {
 		tools.Assertion.HTTPOK(createResponse.StatusCode, err)
 
 		tools.Assertion.HTTPCreateFileResponse(createResponse.Data, create)
+	}))
+}
+
+func (s *suite) TestGetFile() {
+	testCase := axiom.NewCase(
+		axiom.WithCaseID("HTTP-FILES-003"),
+		axiom.WithCaseName("get file"),
+		axiom.WithCaseMeta(
+			axiom.WithMetaTag(metadata.TagSmoke),
+			axiom.WithMetaStory(metadata.StoryGetEntity),
+			axiom.WithMetaSeverity(axiom.SeverityCritical),
+		),
+	)
+
+	s.RunCase(testCase, suiteToolset.Action(func(cfg *axiom.Config, tools *suiteTools) {
+		file := tools.File()
+
+		getResponse, err := tools.FilesClient().Get(
+			cfg.Context.Raw,
+			file.Response.Data.File.ID,
+		)
+		tools.Assertion.HTTPOK(getResponse.StatusCode, err)
+
+		tools.Assertion.HTTPGetFileResponse(getResponse.Data, file.Response.Data)
 	}))
 }
 

@@ -36,6 +36,11 @@ func TestSuite(t *testing.T) {
 		axiom.WithSuiteTestRunner(filesRunner),
 	)
 	testSuite.Test(
+		"TestGetFile",
+		(*suite).TestGetFile,
+		axiom.WithSuiteTestRunner(filesRunner),
+	)
+	testSuite.Test(
 		"TestDeleteFile",
 		(*suite).TestDeleteFile,
 		axiom.WithSuiteTestRunner(filesRunner),
