@@ -31,6 +31,11 @@ func TestSuite(t *testing.T) {
 	)
 
 	testSuite.Test(
+		"TestDeleteFile",
+		(*suite).TestDeleteFile,
+		axiom.WithSuiteTestRunner(filesRunner),
+	)
+	testSuite.Test(
 		"TestCreateFile",
 		(*suite).TestCreateFile,
 		axiom.WithSuiteTestRunner(filesRunner),
@@ -45,10 +50,21 @@ func TestSuite(t *testing.T) {
 		(*suite).TestGetFileWithUnknownID,
 		axiom.WithSuiteTestRunner(filesRunner),
 	)
+
 	testSuite.Test(
-		"TestDeleteFile",
-		(*suite).TestDeleteFile,
-		axiom.WithSuiteTestRunner(filesRunner),
+		"TestListCourses",
+		(*suite).TestListCourses,
+		axiom.WithSuiteTestRunner(coursesRunner),
+	)
+	testSuite.Test(
+		"TestCreateCourseWithEmptyTitle",
+		(*suite).TestCreateCourseWithEmptyTitle,
+		axiom.WithSuiteTestRunner(coursesRunner),
+	)
+	testSuite.Test(
+		"TestCreateCourse",
+		(*suite).TestCreateCourse,
+		axiom.WithSuiteTestRunner(coursesRunner),
 	)
 
 	testSuite.Test(
