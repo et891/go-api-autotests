@@ -31,8 +31,24 @@ func TestSuite(t *testing.T) {
 	)
 
 	testSuite.Test(
+		"TestDeleteFile",
+		(*suite).TestDeleteFile,
+		axiom.WithSuiteTestRunner(filesRunner),
+	)
+	testSuite.Test(
+		"TestCreateFile",
+		(*suite).TestCreateFile,
+		axiom.WithSuiteTestRunner(filesRunner),
+	)
+
+	testSuite.Test(
 		"TestLogin",
 		(*suite).TestLogin,
+		axiom.WithSuiteTestRunner(authenticationRunner),
+	)
+	testSuite.Test(
+		"TestLoginWithInvalidCredentials",
+		(*suite).TestLoginWithInvalidCredentials,
 		axiom.WithSuiteTestRunner(authenticationRunner),
 	)
 
