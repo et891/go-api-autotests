@@ -1,6 +1,7 @@
 package grpc
 
 import (
+	v1 "github.com/Nikita-Filonov/api-go-autotests-server/gen/go/v1"
 	"github.com/Nikita-Filonov/axiom"
 	"github.com/et891/go-api-autotests/builders"
 	"github.com/et891/go-api-autotests/metadata"
@@ -27,5 +28,28 @@ func (s *suite) TestCreateExercise() {
 
 		tools.Assertion.NoError(err)
 		tools.Assertion.GRPCCreateExerciseResponse(response, create)
+	}))
+}
+
+func (s *suite) TestGetExercise() {
+	testCase := axiom.NewCase(
+		axiom.WithCaseID("GRPC-EXERCISES-002"),
+		axiom.WithCaseName("get exercise"),
+		axiom.WithCaseMeta(
+			axiom.WithMetaTag(metadata.TagSmoke),
+			axiom.WithMetaStory(metadata.StoryGetEntity),
+			axiom.WithMetaSeverity(axiom.SeverityCritical),
+		),
+	)
+
+	s.RunCase(testCase, suiteToolset.Action(func(cfg *axiom.Config, tools *suiteTools) {
+		exerciseFixture := tools.Exercise()
+
+		getRequest := &v1.GetExerciseRequest{Id: exerciseFixture.Response.GetExercise().GetId()}
+
+		response, err := tools.ExercisesClient().Get(cfg.Context.Raw, getRequest)
+
+		tools.Assertion.NoError(err)
+		tools.Assertion.GRPCGetExerciseResponse(response, exerciseFixture.Response)
 	}))
 }

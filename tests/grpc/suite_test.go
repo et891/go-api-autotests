@@ -87,6 +87,11 @@ func TestSuite(t *testing.T) {
 		(*suite).TestCreateExercise,
 		axiom.WithSuiteTestRunner(exercisesRunner),
 	)
+	testSuite.Test(
+		"TestGetExercise",
+		(*suite).TestGetExercise,
+		axiom.WithSuiteTestRunner(exercisesRunner),
+	)
 
 	testSuite.Test(
 		"TestLogin",
