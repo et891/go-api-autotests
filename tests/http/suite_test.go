@@ -112,6 +112,11 @@ func TestSuite(t *testing.T) {
 		(*suite).TestCreateExerciseWithInvalidScores,
 		axiom.WithSuiteTestRunner(exercisesRunner),
 	)
+	testSuite.Test(
+		"TestGetExerciseWithUnknownID",
+		(*suite).TestGetExerciseWithUnknownID,
+		axiom.WithSuiteTestRunner(exercisesRunner),
+	)
 
 	testSuite.Test(
 		"TestLogin",
