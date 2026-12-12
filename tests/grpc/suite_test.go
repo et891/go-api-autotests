@@ -52,6 +52,22 @@ func TestSuite(t *testing.T) {
 	)
 
 	testSuite.Test(
+		"TestListCourses",
+		(*suite).TestListCourses,
+		axiom.WithSuiteTestRunner(coursesRunner),
+	)
+	testSuite.Test(
+		"TestCreateCourseWithEmptyTitle",
+		(*suite).TestCreateCourseWithEmptyTitle,
+		axiom.WithSuiteTestRunner(coursesRunner),
+	)
+	testSuite.Test(
+		"TestCreateCourse",
+		(*suite).TestCreateCourse,
+		axiom.WithSuiteTestRunner(coursesRunner),
+	)
+
+	testSuite.Test(
 		"TestLogin",
 		(*suite).TestLogin,
 		axiom.WithSuiteTestRunner(authenticationRunner),

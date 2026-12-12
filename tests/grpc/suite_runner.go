@@ -61,12 +61,12 @@ var suiteRunner = tests.Runner.Join(
 			grpcfixtures.SetFileFixture,
 		),
 		axiom.WithRunnerFixture(
-			grpcfixtures.SessionFixtureKey,
-			grpcfixtures.SetSessionFixture,
-		),
-		axiom.WithRunnerFixture(
 			grpcfixtures.CourseFixtureKey,
 			grpcfixtures.SetCourseFixture,
+		),
+		axiom.WithRunnerFixture(
+			grpcfixtures.SessionFixtureKey,
+			grpcfixtures.SetSessionFixture,
 		),
 		axiom.WithRunnerFixture(
 			grpcfixtures.ExerciseFixtureKey,
@@ -89,6 +89,15 @@ var filesRunner = suiteRunner.Join(
 		axiom.WithRunnerMeta(
 			axiom.WithMetaTag(metadata.TagFiles),
 			axiom.WithMetaFeature(metadata.FeatureFiles),
+		),
+	),
+)
+
+var coursesRunner = suiteRunner.Join(
+	axiom.NewRunner(
+		axiom.WithRunnerMeta(
+			axiom.WithMetaTag(metadata.TagCourses),
+			axiom.WithMetaFeature(metadata.FeatureCourses),
 		),
 	),
 )
