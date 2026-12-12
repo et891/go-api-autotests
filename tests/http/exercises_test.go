@@ -6,6 +6,7 @@ import (
 	"github.com/Nikita-Filonov/axiom"
 	"github.com/et891/go-api-autotests/builders"
 	"github.com/et891/go-api-autotests/metadata"
+	"github.com/et891/go-api-autotests/models"
 )
 
 func (s *suite) TestCreateExercise() {
@@ -73,6 +74,7 @@ func (s *suite) TestUpdateExercise() {
 		tools.Assertion.HTTPUpdateExerciseResponse(response.Data, update)
 	}))
 }
+
 func (s *suite) TestDeleteExercise() {
 	testCase := axiom.NewCase(
 		axiom.WithCaseID("HTTP-EXERCISES-004"),
@@ -95,5 +97,29 @@ func (s *suite) TestDeleteExercise() {
 		tools.Assertion.NoError(err2)
 		tools.Assertion.HTTPStatus(getResponse.StatusCode, http.StatusNotFound)
 		tools.Assertion.HTTPError(getResponse.APIError, "Exercise not found")
+	}))
+}
+
+func (s *suite) TestListExercises() {
+	testCase := axiom.NewCase(
+		axiom.WithCaseID("HTTP-EXERCISES-005"),
+		axiom.WithCaseName("list exercises"),
+		axiom.WithCaseMeta(
+			axiom.WithMetaStory(metadata.StoryGetEntities),
+			axiom.WithMetaSeverity(axiom.SeverityCritical),
+			axiom.WithMetaTag(metadata.TagSmoke),
+		),
+	)
+
+	s.RunCase(testCase, suiteToolset.Action(func(cfg *axiom.Config, tools *suiteTools) {
+		exerciseFixture := tools.Exercise()
+		query := models.ListExercisesQuery{
+			CourseID: exerciseFixture.Response.Data.Exercise.CourseID,
+		}
+
+		response, err := tools.ExercisesClient().List(cfg.Context.Raw, query)
+
+		tools.Assertion.HTTPOK(response.StatusCode, err)
+		tools.Assertion.HTTPListExercisesResponse(response.Data, exerciseFixture.Response.Data)
 	}))
 }
