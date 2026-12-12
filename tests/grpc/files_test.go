@@ -80,3 +80,28 @@ func (s *suite) TestGetFile() {
 		tools.Assertion.GRPCGetFileResponse(getResponse, file.Response)
 	}))
 }
+
+func (s *suite) TestGetFileWithUnknownID() {
+	testCase := axiom.NewCase(
+		axiom.WithCaseID("GRPC-FILES-004"),
+		axiom.WithCaseName("get file with unknown id"),
+		axiom.WithCaseMeta(
+			axiom.WithMetaTag(metadata.TagNegative),
+			axiom.WithMetaStory(metadata.StoryGetEntity),
+			axiom.WithMetaSeverity(axiom.SeverityCritical),
+		),
+	)
+
+	s.RunCase(testCase, suiteToolset.Action(func(cfg *axiom.Config, tools *suiteTools) {
+		fakeId := tools.Fake.UUID()
+		request := &v1.GetFileRequest{Id: fakeId}
+
+		getResponse, err := tools.FilesClient().Get(
+			cfg.Context.Raw,
+			request,
+		)
+
+		tools.Assertion.GRPCError(err, codes.NotFound, "File not found")
+		tools.Assertion.Nil(getResponse, "gRPC response")
+	}))
+}
