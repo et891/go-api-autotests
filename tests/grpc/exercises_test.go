@@ -151,3 +151,25 @@ func (s *suite) TestCreateExerciseWithInvalidScores() {
 		tools.Assertion.Nil(response, "gRPC response")
 	}))
 }
+
+func (s *suite) TestGetExerciseWithUnknownID() {
+	testCase := axiom.NewCase(
+		axiom.WithCaseID("GRPC-EXERCISES-007"),
+		axiom.WithCaseName("get exercise with unknown id"),
+		axiom.WithCaseMeta(
+			axiom.WithMetaStory(metadata.StoryGetEntity),
+			axiom.WithMetaSeverity(axiom.SeverityCritical),
+			axiom.WithMetaTag(metadata.TagNegative),
+		),
+	)
+
+	s.RunCase(testCase, suiteToolset.Action(func(cfg *axiom.Config, tools *suiteTools) {
+		fakeId := tools.Fake.UUID()
+		getRequest := &v1.GetExerciseRequest{Id: fakeId}
+
+		response, err := tools.ExercisesClient().Get(cfg.Context.Raw, getRequest)
+
+		tools.Assertion.GRPCError(err, codes.NotFound, "Exercise not found")
+		tools.Assertion.Nil(response, "gRPC response")
+	}))
+}
