@@ -4,6 +4,17 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Test tag
+        required: true
+        type: choice
+        options:
+          - SMOKE
+          - REGRESSION
+          - HTTP
+          - GRPC
 
 permissions:
   contents: read
@@ -55,6 +66,8 @@ jobs:
           exit 1
 
       - name: Run API tests
+        env:
+          AXIOM_TEST_TAGS_INCLUDE: ${{ inputs.tag }}
         run: go test -v -count=1 -p=2 -parallel=3 ./...
 
       - name: Upload Allure results
